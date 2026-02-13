@@ -1,65 +1,90 @@
-import Image from "next/image";
+import Hero from '@/components/Hero'
+import ProductCard from '@/components/ProductCard'
+import GradientBox from '@/components/GradientBox'
+import AnimatedButton from '@/components/AnimatedButton'
 
 export default function Home() {
+  const products = [
+    { id: 1, name: 'Premium Pesticide A', price: 29.99, image: '/n1.jpeg' },
+    { id: 2, name: 'Organic Solution B', price: 39.99, image: '/n2.jpeg' },
+    { id: 3, name: 'Advanced Formula C', price: 49.99, image: '/n3.jpeg' },
+    { id: 4, name: 'Eco-Friendly D', price: 34.99, image: '/n4.jpeg' },
+  ]
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="container mx-auto px-4 py-8">
+      <Hero />
+      
+      {/* Featured Products Section */}
+      <section className="my-20">
+        <h2 className="text-5xl font-bold text-center mb-12">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500 animate-pulse">
+            Featured Products
+          </span>
+        </h2>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {products.map((product) => (
+            <ProductCard key={product.id} {...product} />
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Multi-colored Boxed Buttons Section */}
+      <section className="my-20">
+        <h3 className="text-3xl font-bold text-center mb-8 text-white">
+          Quick Actions
+        </h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <GradientBox className="from-red-500 to-orange-500 animate-float">
+            <span className="text-white font-bold">Shop Now</span>
+          </GradientBox>
+          <GradientBox className="from-green-500 to-teal-500 animate-float animation-delay-200">
+            <span className="text-white font-bold">Special Offers</span>
+          </GradientBox>
+          <GradientBox className="from-blue-500 to-indigo-500 animate-float animation-delay-400">
+            <span className="text-white font-bold">New Arrivals</span>
+          </GradientBox>
+          <GradientBox className="from-purple-500 to-pink-500 animate-float animation-delay-600">
+            <span className="text-white font-bold">Best Sellers</span>
+          </GradientBox>
         </div>
-      </main>
+      </section>
+
+      {/* Latest Products with 3D Animation */}
+      <section className="my-20 perspective-1000">
+        <h3 className="text-3xl font-bold text-center mb-8 text-white">
+          Latest Products
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[1, 2, 3].map((item) => (
+            <div
+              key={item}
+              className="transform-style-3d animate-rotate-3d hover:scale-110 transition-transform duration-500"
+            >
+              <GradientBox className="from-pink-500 to-yellow-500">
+                <div className="text-center text-white">
+                  <h4 className="text-xl font-bold">New Product {item}</h4>
+                  <p className="mt-2">Revolutionary Formula</p>
+                  <AnimatedButton className="mt-4">
+                    View Details
+                  </AnimatedButton>
+                </div>
+              </GradientBox>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="my-20 text-center">
+        <div className="relative inline-block">
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full blur-xl opacity-75 animate-pulse"></div>
+          <AnimatedButton className="relative text-2xl px-12 py-6">
+            Explore All Products
+          </AnimatedButton>
+        </div>
+      </section>
     </div>
-  );
+  )
 }
